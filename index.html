@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0e27">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>APEX GPT - AI by Rafi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://js.puter.com/v2/"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="auth-screen" id="authScreen">
+        <div class="auth-bg"></div>
+        <div class="auth-container">
+            <div class="auth-logo">
+                <div class="logo-circle">
+                    <svg viewBox="0 0 100 100" class="logo-svg">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <polygon points="50,15 85,75 15,75" fill="url(#logoGrad)" class="logo-triangle"/>
+                    </svg>
+                </div>
+                <h1>APEX GPT</h1>
+                <p>AI Blak-blakan by Rafi 🎬</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form class="auth-form active" id="loginForm">
+                <div class="input-box">
+                    <input type="text" id="loginUser" required autocomplete="username">
+                    <label>Username</label>
+                    <span class="input-border"></span>
+                </div>
+                
+                <div class="input-box">
+                    <input type="password" id="loginPass" required autocomplete="current-password">
+                    <label>Password</label>
+                    <span class="input-border"></span>
+                </div>
+                
+                <button type="submit" class="auth-submit">
+                    <span>Login</span>
+                    <div class="btn-shine"></div>
+                </button>
+                
+                <p class="auth-error" id="loginError"></p>
+            </form>
+            
+            <!-- Signup Form -->
+            <form class="auth-form" id="signupForm">
+                <div class="input-box">
+                    <input type="text" id="signupUser" required autocomplete="username">
+                    <label>Username</label>
+                    <span class="input-border"></span>
+                </div>
+                
+                <div class="input-box">
+                    <input type="password" id="signupPass" required autocomplete="new-password">
+                    <label>Password</label>
+                    <span class="input-border"></span>
+                </div>
+                
+                <div class="input-box">
+                    <input type="password" id="signupConfirm" required autocomplete="new-password">
+                    <label>Confirm Password</label>
+                    <span class="input-border"></span>
+                </div>
+                
+                <button type="submit" class="auth-submit">
+                    <span>Sign Up</span>
+                    <div class="btn-shine"></div>
+                </button>
+                
+                <p class="auth-error" id="signupError"></p>
+            </form>
+            
+            <div class="auth-info">
+                <p>🆓 Free: 50 pesan / 5 jam</p>
+                <p>⭐ Pro: Unlimited! <a href="#" id="upgradeFromLogin">Upgrade</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app" id="app">
+        <div class="app-bg"></div>
+        
+        <!-- Top Bar -->
+        <div class="topbar">
+            <button class="topbar-btn" id="menuToggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            
+            <div class="topbar-logo">
+                <div class="logo-small">
+                    <svg viewBox="0 0 100 100">
+                        <polygon points="50,15 85,75 15,75" fill="url(#logoGrad)"/>
+                    </svg>
+                </div>
+                <span>APEX GPT</span>
+            </div>
+            
+            <button class="topbar-btn" id="profileToggle">
+                <div class="avatar-mini" id="avatarMini">A</div>
+            </button>
+        </div>
+        
+        <!-- Sidebar Menu -->
+        <div class="menu" id="menu">
+            <div class="menu-header">
+                <div class="menu-user">
+                    <div class="menu-avatar" id="menuAvatar">A</div>
+                    <div class="menu-user-info">
+                        <p class="menu-username" id="menuUsername">User</p>
+                        <p class="menu-plan" id="menuPlan">Free Plan</p>
+                    </div>
+                </div>
+                <button class="menu-close" id="menuClose">✕</button>
+            </div>
+            
+            <div class="menu-usage" id="menuUsage">
+                <div class="usage-info">
+                    <span>Pemakaian Hari Ini</span>
+                    <span class="usage-num" id="usageNum">0/50</span>
+                </div>
+                <div class="usage-bar-wrap">
+                    <div class="usage-bar" id="usageBar"></div>
+                </div>
+                <p class="usage-timer" id="usageTimer">Reset dalam 5h 0m</p>
+            </div>
+            
+            <div class="menu-list">
+                <button class="menu-item" id="btnNewChat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    <span>Chat Baru</span>
+                </button>
+                
+                <button class="menu-item" id="btnExport">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                    <span>Export Chat</span>
+                </button>
+                
+                <button class="menu-item pro-item" id="btnUpgrade">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                    <span>Upgrade Pro</span>
+                </button>
+                
+                <button class="menu-item danger-item" id="btnClear">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                    <span>Hapus Semua</span>
+                </button>
+            </div>
+            
+            <div class="menu-footer">
+                <button class="menu-item logout-item" id="btnLogout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome">
+                    <div class="welcome-icon">
+                        <svg viewBox="0 0 100 100">
+                            <polygon points="50,15 85,75 15,75" fill="url(#logoGrad)" class="pulse-anim"/>
+                        </svg>
+                    </div>
+                    <h2>Yo! Gue Apex GPT</h2>
+                    <p>AI buatan Rafi yang pinter. Mau nanya apa?<br>Gue blak-blakan tapi helpful kok! 🎬</p>
+                </div>
+            </div>
+            
+            <!-- Input Area -->
+            <div class="chat-input-wrap">
+                <div class="chat-input-container">
+                    <textarea 
+                        id="chatInput" 
+                        placeholder="Ketik pesan..."
+                        rows="1"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
